@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS Position Demo</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    height: 1500px; 
+}
+
+.box{
+    width: 200px;
+    height: 100px;
+    color: white;
+    text-align: center;
+    line-height: 100px;
+    font-size: 20px;
+    font-weight: bold;
+    margin: 20px;
+}
+
+.static{
+    background: red;
+    position: static;
+}
+
+.relative{
+    background: rgb(135, 218, 135);
+    position: relative;
+    left: 50px;
+    top: 20px;
+}
+
+.parent{
+    width: 400px;
+    height: 250px;
+    border: 3px solid black;
+    position: relative;
+    margin: 50px 20px;
+}
+
+.absolute{
+    background: blue;
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 150px;
+    height: 80px;
+    line-height: 80px;
+}
+
+
+.fixed{
+    background: rgb(185, 144, 69);
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+    width: 150px;
+    height: 70px;
+    line-height: 70px;
+}
+
+
+.z1{
+    background: rgb(58, 138, 168);
+    position: absolute;
+    top: 50px;
+    left: 50px;
+    z-index: 1;
+}
+
+.z2{
+    background: rgb(28, 3, 59);
+    position: absolute;
+    top: 80px;
+    left: 80px;
+    z-index: 2;
+}
+
+.z-container{
+    position: relative;
+    width: 300px;
+    height: 220px;
+    border: 2px dashed rgb(153, 119, 213);
+    margin: 40px 20px;
+}
+
+</style>
+</head>
+<body>
+
+<div class="box static">Static</div>
+
+<div class="box relative">Relative</div>
+
+<div class="parent">
+    Parent (Relative)
+    <div class="absolute">Absolute</div>
+</div>
+
+<div class="z-container">
+    <div class="box z1">z-index 1</div>
+    <div class="box z2">z-index 2</div>
+</div>
+
+<div class="fixed">Fixed</div>
+
+</body>
+</html>

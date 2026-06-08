@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bulb Switch</title>
+
+<style>
+  body{
+    font-family: Arial;
+    text-align: center;
+    margin-top: 50px;
+  }
+
+  .bulb-container {
+    position: relative;
+    width: 200px;
+    margin: auto;
+  }
+
+  .bulb {
+    width: 100%;
+  }
+
+  .light {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: transparent;
+    transition: 0.3s;
+  }
+
+  .light.on {
+    background: yellow;
+    box-shadow: 0 0 20px yellow, 0 0 40px yellow, 0 0 80px yellow;
+  }
+
+  /* SWITCH */
+  .switch {
+    width: 90px;
+    height: 40px;
+    background: #ccc;
+    border-radius: 40px;
+    margin: 30px auto;
+    position: relative;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .switch.on {
+    background: green;
+  }
+
+  .circle {
+    width: 34px;
+    height: 34px;
+    background: white;
+    border-radius: 50%;
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: bold;
+    color: black;
+  }
+
+  .switch.on .circle {
+    left: 53px;
+    color: green;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="bulb-container">
+  <div class="light"></div>
+  <img class="bulb" src="../Project/Image/30.png" alt="bulb">
+</div>
+
+<div class="switch" id="switchBtn">
+  <div class="circle">OFF</div>
+</div>
+
+<script>
+  const light = document.querySelector(".light");
+  const switchBtn = document.getElementById("switchBtn");
+  const circle = document.querySelector(".circle");
+
+  let isOn = false;
+
+  switchBtn.addEventListener("click", () => {
+    isOn = !isOn;
+
+    switchBtn.classList.toggle("on");
+    light.classList.toggle("on");
+
+    circle.textContent = isOn ? "ON" : "OFF";
+  });
+</script>
+
+</body>
+</html>

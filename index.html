@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<link rel="stylesheet" href="style.css">
+<body>
+<fieldset class="field" id="fip">  
+<h1 class="heading" id="About page">About Me:</h1>
+    <p class="p1" id="Fi">Its Me Nupendra Khanal. 9816324970 nupendra.pits@gmail.com Working in PITS Birtamode as a Marketing Manager. I am from estern Nepal ILam. which is very beautyfull place among the hilly district.<br></p></fieldset>
+<h1>Forms</h1>
+<h3>
+<p>Personal details:</p></h3>
+<label> Frist Name:</label> 
+<input type="text"></input> 
+<label> Middle Name:</label> 
+<input type="text"></input> 
+<label> Last Name:</label>
+<input type="text"></input> <br><Br>
+<label> Contact:</label> 
+<input type="tel"></input>
+<label> Email:</label> 
+<input type="email"></input>
+<label> Date of Birth:</label> 
+<input type="date"></input><br><br> 
+<label>Gender</label>
+    <input type="radio" name="gender" value="Male"> Male
+    <input type="radio" name="gender" value="Female"> Female
+    <input type="radio" name="gender" value="Other"> Other
+
+    <br><br> 
+
+<label> Father's Name:</label> 
+<input type="text"></input> 
+<label> Mother's Name:</label> 
+<input type="text"></input> 
+<br><br>
+<h3>
+<label>Academic Qualification:</label></h3>
+    <input type="checkbox"> Master Degree
+    <input type="checkbox"> Bachelor Degree
+    <input type="checkbox"> +2
+    <input type="checkbox"> SLC/SEE
+    <input type="checkbox"> Under SLC
+
+    <br><br>  
+    <h3>
+<label>Marital Status:</label></h3>
+    <input type="checkbox"> Married
+    <input type="checkbox"> Unmarried
+    <input type="checkbox"> Engaged
+    <input type="checkbox"> Divorced
+<h3>
+<label >Address:</label>
+</h3>
+<div class="container">
+    <label>Country</label>
+    <select id="country">
+        <option value="">-- Select Country --</option>
+        <option value="Nepal">Nepal</option>
+        <option value="India">India</option>
+        <option value="China">China</option>
+        <option value="Bangladesh">Bangladesh</option>
+        <option value="Pakistan">Pakistan</option>
+        <option value="SriLanka">Sri Lanka</option>
+        <option value="Bhutan">Bhutan</option>
+        <option value="Maldives">Maldives</option>
+    </select>
+    <label>Province</label>
+    <select id="province" disabled>
+        <option value="">-- Select Province --</option>
+    </select>
+    <label>District</label>
+    <select id="district" disabled>
+        <option value="">-- Select District --</option>
+        <button> Save</button> 
+    </select>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
