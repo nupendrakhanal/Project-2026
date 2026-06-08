@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Life Insurance Calculator - Login Protected</title>
+<style>
+body{
+  margin:0;
+  background:#eef3f8;
+  font-family:Arial;
+}
+
+/* ===== Login Page ===== */
+#loginPage{
+  max-width:350px;
+  margin:60px auto;
+  background:#fff;
+  padding:25px;
+  border-radius:8px;
+  box-shadow:0 0 10px #0002;
+}
+#loginPage h2{ margin-top:0; }
+
+#loginError{
+  display:none;
+  margin-top:10px;
+  background:#ffe6e6;
+  color:#b30000;
+  padding:8px;
+  border-radius:5px;
+}
+
+input, select{
+  width:100%;
+  padding:10px;
+  margin-top:8px;
+  border:1px solid #ccc;
+  border-radius:5px;
+}
+button{
+  width:100%;
+  padding:10px;
+  margin-top:12px;
+  background:#007bff;
+  color:white;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+  font-size:15px;
+}
+
+/* ===== NAVBAR ===== */
+#navbar{
+  display:none;
+  max-width:630px;
+  margin:20px auto;
+  background:#004c9b;
+  border-radius:8px;
+  overflow:hidden;
+}
+#navbar .navHeading{
+  background:#004c9b;
+  color:white;
+  text-align:center;
+  font-size:26px;
+  font-weight:bold;
+  padding:10px;
+}
+#navbar .navButtons{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  padding:10px;
+  justify-content:center;
+  background:#004c9b;
+}
+#navbar .navButtons button{
+  background:#ffffff22;
+  border:1px solid #fff5;
+  width:auto;
+  padding:8px 15px;
+}
+#navbar .navButtons button:hover{
+  background:#ffffff55;
+}
+
+/* ===== SECTIONS ===== */
+.section{
+  display:none;
+  max-width:600px;
+  margin:20px auto;
+  background:#fff;
+  padding:20px;
+  border-radius:8px;
+  box-shadow:0 0 10px #0001;
+}
+.section h2{ margin-top:0; }
+
+/* ===== RESULT BOX ===== */
+.resultBox{
+  background:#f9fcff;
+  padding:20px;
+  margin-top:25px;
+  border:1px solid #dce5f3;
+}
+
+.downloadArea{
+  display:flex;
+  gap:10px;
+  margin-top:15px;
+}
+.downloadArea button{
+  flex:1;
+  background:#28a745;
+  color:white;
+  border:none;
+  padding:10px;
+  cursor:pointer;
+  border-radius:5px;
+}
+
+@media print{
+  body *{ visibility:hidden!important; }
+  #resultBox, #resultBox *{ visibility:visible!important; }
+  #resultBox{
+    position:absolute;
+    top:0; left:0;
+    width:100%;
+    border:none;
+    box-shadow:none;
+  }
+  .downloadArea{
+    display:none!important;
+  }
+}
+
+/* ===== MOBILE RESPONSIVE ===== */
+@media (max-width: 600px){
+  #navbar .navButtons{
+    flex-direction: column;
+    gap:5px;
+  }
+  #navbar .navButtons button{
+    width:100%;
+    padding:10px;
+    font-size:14px;
+  }
+  .section{
+    width:95%;
+    margin:10px auto;
+    padding:15px;
+  }
+  input, select, button{
+    font-size:14px;
+    padding:8px;
+  }
+  .downloadArea{
+    flex-direction: column;
+  }
+  .downloadArea button{
+    width:100%;
+    padding:10px;
+  }
+  #resultBox{
+    font-size:14px;
+    padding:15px;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- ================= LOGIN PAGE ================= -->
+<div id="loginPage">
+  <h2>Life Insurance Calculator</h2>
+  <p><b>Surya Banshi Group</b><br>
+  Birtamod-1, Jhapa, Nepal<br>
+  Contact: 9816324970<br>
+  Email: nupendrakhanal1@gmail.com</p>
+
+  <input type="text" id="loginUser" placeholder="User name" autocomplete="off">
+  <input type="password" id="loginPass" placeholder="Password" autocomplete="off">
+  <button id="btnLogin">Login</button>
+
+  <div id="loginError"></div>
+</div>
+
+<!-- ================= NAVBAR ================= -->
+<div id="navbar">
+  <div class="navHeading">Insurance & Financial Consultancy (IFC)</div>
+  <div class="navButtons">
+    <button onclick="showSection('calcPage')" id="btnHome">Home</button>
+    <button onclick="showSection('addUserPage')" id="btnAddUser">Add User</button>
+    <button onclick="showSection('resetPage')" id="btnReset">Password Reset</button>
+    <button onclick="logout()">Logout</button>
+  </div>
+</div>
+
+<!-- ================= CALCULATOR PAGE ================= -->
+<div id="calcPage" class="section">
+<h2>Life Insurance Calculator</h2>
+
+<label>Life Insurance Company</label>
+<select id="company">
+    <option value="">-- Choose Company --</option>
+    <option>Rastriya Jeevan Beema Company Limited</option>
+    <option>National Life Insurance Company Limited</option>
+    <option>Nepal Life Insurance Company Limited</option>
+    <option>Life Insurance Corporation (Nepal) Limited</option>
+    <option>MetLife (ALICO)</option>
+    <option>SuryaJyoti Life Insurance Company Limited</option>
+    <option>Himalayan Life Insurance Limited</option>
+    <option>Asian Life Insurance Company Limited</option>
+    <option>IME Life Insurance Company Limited</option>
+    <option>Reliable Nepal Life Insurance Company Limited</option>
+    <option>Sanima Reliance Life Insurance Limited</option>
+    <option>Citizen Life Insurance Limited</option>
+    <option>Sun Nepal Life Insurance Company Limited</option>
+    <option>Prabhu Mahalaxmi Life Insurance Limited</option>
+</select>
+
+<label>Policy</label>
+<select id="Policy">
+    <option value="">-- Choose Policy --</option>
+</select>
+
+<label>Policy Start Date</label>
+<input type="date" id="startDate">
+
+<label>Maturity Period (Months)</label>
+<input type="number" id="maturity">
+
+<label>End Date</label>
+<input type="date" id="endDate" readonly>
+
+<label>Sum Assured (SA)</label>
+<input type="number" id="sa">
+
+<label>Premium</label>
+<input type="number" id="premium">
+
+<label>Numbers of Premium</label>
+<input type="number" id="times">
+
+<label>Bonus Rate (Per 1000)</label>
+<input type="number" id="bonusRate" step="0.01">
+
+<button id="calcBtn">Calculate</button>
+
+<div id="resultBox" class="resultBox" style="display:none;">
+    <h3>Insurance Details</h3>
+    <p><b>Company:</b> <span id="r_company"></span></p>
+    <p><b>Policy:</b> <span id="r_Policy"></span></p>
+    <p><b>Start Date:</b> <span id="r_startDate"></span></p>
+    <p><b>Months:</b> <span id="r_maturity"></span></p>
+    <p><b>End Date:</b> <span id="r_endDate"></span></p>
+    <p><b>Sum Assured (SA):</b> <span id="r_sa"></span></p>
+    <p><b>Premium:</b> <span id="r_premium"></span></p>
+    <p><b>Times:</b> <span id="r_times"></span></p>
+    <p><b>Bonus Rate:</b> <span id="r_bonusRate"></span>%</p>
+
+    <h3>Return Details</h3>
+    <p><b>Total Premium:</b> <span id="totalPremium"></span></p>
+    <p><b>Bonus Amount:</b> <span id="bonusAmount"></span></p>
+    <p><b>Return Without Premium:</b> <span id="returnWithoutPremium"></span></p>
+    <p><b>Total Return Amount:</b> <span id="totalReturn"></span></p><br><br><br>
+    <p><b>Insurance & Financial Consultancy (IFC)</b><br>
+  Ilam-7, ILam Chok-Bazar, Nepal<br>
+  Contact: Arjun Pokhrel<br>
+  Mob: 9852680166<br>
+  Email: pokhrelilam166@gmail.com</p>
+
+    <div class="downloadArea">
+      <button onclick="downloadPDF()">Download PDF</button>
+      <button onclick="exportExcel()">Export Excel</button>
+      <button onclick="window.print()">Print</button>
+    </div>
+</div>
+</div>
+
+<!-- ================= ADD USER PAGE ================= -->
+<div id="addUserPage" class="section">
+  <h2>Add New User</h2>
+  <input id="newUser" placeholder="Username">
+  <input id="newPass" placeholder="Password" type="password">
+  <select id="newRole">
+    <option>User</option>
+    <option>Admin</option>
+  </select>
+  <button id="btnSaveUser">Add User</button>
+  <div id="addUserMsg" style="margin-top:10px; display:none; color:green;"></div>
+</div>
+
+<!-- ================= RESET PASSWORD PAGE ================= -->
+<div id="resetPage" class="section">
+  <h2>Reset Password</h2>
+  <input id="resetUser" placeholder="Username">
+  <input id="resetPass" type="password" placeholder="New Password">
+  <button id="btnResetPass">Reset Password</button>
+  <div id="resetMsg" style="margin-top:10px; display:none; color:green;"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+// ======= Helper Function =======
+function $(id){ return document.getElementById(id); }
+
+// ======= Company & Policy Lists =======
+const policyLists = {
+  "Himalayan Life Insurance Limited":[
+    "Himalayan Anmol Ratna Bal Jiwanbeema",
+    "Himalayn Dhana Sagar 15",
+    "Himalayan Dhana Sagar 20",
+    "Jiwan Upahar Plan",
+    "Nari Jiwan Beema Plan"
+  ],
+  "Nepal Life Insurance Company Limited":[
+    "Jiwan Amrit Endowment",
+    "Sanjeevani Sawadik",
+    "Amrit Barsha",
+    "Bal Amrit Endowment"
+  ],
+  "Asian Life Insurance Company Limited":[
+    "Limited Payment Endowment 18",
+    "Sukhi Jiwan Plus",
+    "Asian 15 Barse Money Back Plus",
+    "Asian 20 Barse Money Back"
+  ],
+  "Rastriya Jeevan Beema Company Limited":[
+    "A Endowment 18",
+    "B Sukhi Jiwan Plus",
+    "C Asian 15 Barse Money Back Plus",
+    "D Asian 20 Barse Money Back"
+  ]
+};
+
+// Update Policy Dropdown based on selected Company
+$("company").addEventListener("change", ()=>{
+  let comp = $("company").value;
+  let policySelect = $("Policy");
+  policySelect.innerHTML = '<option value="">-- Choose Policy --</option>';
+  if(policyLists[comp]){
+    policyLists[comp].forEach(p=>{
+      let opt = document.createElement("option");
+      opt.text = p;
+      policySelect.add(opt);
+    });
+  }
+});
+
+// ======= User Data Handling =======
+function loadUsers(){
+  if(!localStorage.getItem("users")){
+    const defaultUsers = [{user:"Admin", pass:"@Admin", role:"Admin"}];
+    localStorage.setItem("users", JSON.stringify(defaultUsers));
+  }
+  return JSON.parse(localStorage.getItem("users"));
+}
+function saveUsers(data){ localStorage.setItem("users", JSON.stringify(data)); }
+
+// ======= Login =======
+$("btnLogin").onclick = () => {
+  let u = $("loginUser").value.trim();
+  let p = $("loginPass").value;
+  let users = loadUsers();
+  let f = users.find(x => x.user.toLowerCase() == u.toLowerCase());
+
+  if(!f){
+    $("loginError").innerText = "User not found!";
+    $("loginError").style.display = "block";
+    return;
+  }
+  if(f.pass !== p){
+    $("loginError").innerText = "Incorrect password!";
+    $("loginError").style.display = "block";
+    return;
+  }
+
+  $("loginPage").style.display = "none";
+  $("navbar").style.display = "block";
+  showSection("calcPage");
+
+  // Role-based buttons
+  if(f.role === "Admin"){
+    $("btnAddUser").style.display = "inline-block";
+    $("btnReset").style.display = "inline-block";
+  } else {
+    $("btnAddUser").style.display = "none";
+    $("btnReset").style.display = "none";
+  }
+};
+
+// ======= Show Section =======
+function showSection(id){
+  document.querySelectorAll(".section").forEach(s => s.style.display = "none");
+  $(id).style.display = "block";
+}
+
+// ======= Logout =======
+function logout(){
+  localStorage.removeItem("loggedUser");
+  location.reload();
+}
+
+// ======= Add User =======
+$("btnSaveUser").onclick = () => {
+  let u = $("newUser").value.trim();
+  let p = $("newPass").value;
+  let r = $("newRole").value;
+
+  if(!u || !p){ alert("Fill all fields!"); return; }
+
+  let users = loadUsers();
+  if(users.find(x => x.user.toLowerCase() == u.toLowerCase())){
+    alert("User already exists!");
+    return;
+  }
+
+  users.push({user: u, pass: p, role: r});
+  saveUsers(users);
+
+  $("addUserMsg").innerText = "User added successfully!";
+  $("addUserMsg").style.display = "block";
+};
+
+// ======= Reset Password =======
+$("btnResetPass").onclick = () => {
+  let u = $("resetUser").value.trim();
+  let p = $("resetPass").value;
+
+  let users = loadUsers();
+  let f = users.find(x => x.user.toLowerCase() == u.toLowerCase());
+  if(!f){ alert("User not found!"); return; }
+
+  f.pass = p;
+  saveUsers(users);
+
+  $("resetMsg").innerText = "Password updated!";
+  $("resetMsg").style.display = "block";
+};
+
+// ======= Policy Date Calculations =======
+$("startDate").value = new Date().toISOString().split("T")[0];
+$("maturity").addEventListener("input", ()=>{
+  let s=new Date($("startDate").value);
+  s.setMonth(s.getMonth()+Number($("maturity").value||0));
+  $("endDate").value=s.toISOString().split("T")[0];
+  $("times").value=Math.round($("maturity").value/12)||0;
+});
+
+// ======= Calculator =======
+$("calcBtn").onclick=()=>{
+  let sa=Number($("sa").value);
+  let pr=Number($("premium").value);
+  let t=Number($("times").value);
+  let br=Number($("bonusRate").value);
+
+  if(!sa || !pr || !t){ alert("Please fill required fields!"); return; }
+
+  let totalP = pr * t;
+  let bonus  = (sa * br * t) / 1000;
+  let total  = sa + bonus;
+  let returnWithoutPremium = total - totalP;
+
+  $("r_company").innerText=$("company").value;
+  $("r_Policy").innerText=$("Policy").value;
+  $("r_startDate").innerText=$("startDate").value;
+  $("r_maturity").innerText=$("maturity").value;
+  $("r_endDate").innerText=$("endDate").value;
+  $("r_sa").innerText=sa.toLocaleString();
+  $("r_premium").innerText=pr.toLocaleString();
+  $("r_times").innerText=t;
+  $("r_bonusRate").innerText=br;
+
+  $("totalPremium").innerText=totalP.toLocaleString();
+  $("bonusAmount").innerText=bonus.toLocaleString();
+  $("totalReturn").innerText=total.toLocaleString();
+  $("returnWithoutPremium").innerText=returnWithoutPremium.toLocaleString();
+
+  $("resultBox").style.display="block";
+};
+
+// ======= Export Excel =======
+function exportExcel(){
+  let csv =
+    "Field,Value\n"+
+    "Company,"+$("r_company").innerText+"\n"+
+    "Policy,"+$("r_Policy").innerText+"\n"+
+    "Start Date,"+$("r_startDate").innerText+"\n"+
+    "Months,"+$("r_maturity").innerText+"\n"+
+    "End Date,"+$("r_endDate").innerText+"\n"+
+    "Sum Assured,"+$("r_sa").innerText+"\n"+
+    "Premium,"+$("r_premium").innerText+"\n"+
+    "Times,"+$("r_times").innerText+"\n"+
+    "Bonus Rate,"+$("r_bonusRate").innerText+"\n"+
+    "Total Premium,"+$("totalPremium").innerText+"\n"+
+    "Bonus Amount,"+$("bonusAmount").innerText+"\n"+
+    "Return Without Premium,"+$("returnWithoutPremium").innerText+"\n"+
+    "Total Return,"+$("totalReturn").innerText;
+
+  let blob=new Blob([csv],{type:"text/csv"});
+  let a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="Life_Insurance_Report.csv";
+  a.click();
+}
+
+// ======= PDF Download =======
+function downloadPDF(){
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+  let content = document.getElementById("resultBox").innerText;
+  doc.setFontSize(12);
+  doc.text(content, 10, 10);
+  doc.save("Life_Insurance_Report.pdf");
+}
+
+// ======= Enter Key Handling =======
+document.addEventListener("keydown", function(e){
+  if(e.key === "Enter" && $("loginPage").style.display !== "none"){
+    $("btnLogin").click();
+  } else if(e.key === "Enter" && $("navbar").style.display === "block"){
+    showSection("calcPage");
+  }
+});
+</script>
+</body>
+</html>
